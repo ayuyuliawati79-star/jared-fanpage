@@ -346,19 +346,3 @@ footer{
     .gallery{
         padding:20px;
     }
-/* TAMBAHAN: KARTU DAN PESAN FANS */
-html { scroll-behavior: smooth; }
-.about, .quote, #pesan { max-width: 800px; margin: 30px auto; width: calc(100% - 32px); padding: 35px 20px; text-align: center; background: #1e293b; border-radius: 20px; box-shadow: 0 0 15px rgba(56,189,248,.3); }
-.about p + p { margin-top: 15px; }
-#pesan h2 { color: #38bdf8; font-size: 2rem; margin-bottom: 10px; }
-#pesan input, #pesan textarea { width: 100%; margin: 8px 0; padding: 12px; background: #0f172a; color: white; border: 1px solid #38bdf8; border-radius: 12px; font-size: 1rem; }
-#form-pesan button { margin: 8px 0 20px; }
-#daftar { list-style: none; text-align: left; }
-#daftar li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #334155; overflow-wrap: anywhere; }
-#daftar button { flex-shrink: 0; padding: 8px 14px; }
-.note { font-size: .85rem; color: #cbd5e1; margin-bottom: 10px; }
-    .youtube-container iframe{
-        width:95%;
-        height:250px;
-    }
-}
