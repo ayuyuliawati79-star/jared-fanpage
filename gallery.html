@@ -1,84 +1,60 @@
 
-/* =====================================
-   PERBAIKAN GALLERY SESUAI HTML ASLI
-===================================== */
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jared Alexander Fanpage</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-.gallery-hero {
-    text-align: center;
-    padding: 60px 20px 30px;
-    position: relative;
-    z-index: 1;
-    animation: fadeUp 1s ease both;
-}
+<header>
+    <h1>✨ Jared Alexander Reyes Peña Fanpage ✨</h1>
 
-.gallery-hero h2 {
-    color: #8cddff;
-    font-family: Georgia, serif;
-    font-size: 2.5rem;
-    margin-bottom: 15px;
-    text-shadow: 0 0 15px #168bff;
-    animation: titleGlow 3s infinite alternate;
-}
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="videos.html">Videos</a>
+    </nav>
+</header>
 
-.gallery-hero p {
-    color: #c4d9f5;
-    font-size: 1rem;
-}
+<section class="gallery-hero">
+    <h2>📸 Jared Gallery</h2>
+    <p>Collection of Jared Alexander Reyes Peña's best moments</p>
+</section>
 
-/* Susunan foto 4 kolom seperti tampilan sebelumnya */
-.gallery {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 20px;
-    width: 100%;
-    padding: 25px 5%;
-    position: relative;
-    z-index: 1;
-}
+<section class="gallery">
+    <div class="card"><img src="jared1.jpg" alt="Jared"></div>
+    <div class="card"><img src="jared2.jpg" alt="Jared"></div>
+    <div class="card"><img src="jared3.jpg" alt="Jared"></div>
+    <div class="card"><img src="jared5.jpg" alt="Jared"></div>
+    <div class="card"><img src="jared6.jpg" alt="Jared"></div>
+    <div class="card"><img src="jared7.jpg" alt="Jared"></div>
+    <div class="card"><img src="jared8.jpg" alt="Jared"></div>
+    <div class="card"><img src="jared9.jpg" alt="Jared"></div>
+    <div class="card"><img src="jared10.jpg" alt="Jared"></div>
+    <div class="card"><img src="jared11.jpeg" alt="Jared"></div>
+    <div class="card"><img src="jared12.jpeg" alt="Jared"></div>
+    <div class="card"><img src="jared13.jpeg" alt="Jared"></div>
+    <div class="card"><img src="jared14.jpg" alt="Jared"></div>
+    <div class="card"><img src="jared15.jpg" alt="Jared"></div>
+    <div class="card"><img src="jared16.jpg" alt="Jared"></div>
+    <div class="card"><img src="jared17.jpg" alt="Jared"></div>
+    <div class="card"><img src="jared18.jpg" alt="Jared"></div>
+    <div class="card"><img src="jared19.jpg" alt="Jared"></div>
+    <div class="card"><img src="jared20.jpg" alt="Jared"></div>
+    <div class="card"><img src="jared21.jpg" alt="Jared"></div>
+</section>
 
-.gallery .card {
-    width: 100%;
-    animation: fadeUp 1s ease both;
-    transition: .4s;
-}
+<footer>
+    <p>© 2026 Jared Alexander Reyes Peña Fanpage</p>
+</footer>
 
-.gallery .card img {
-    display: block;
-    width: 100%;
-    max-width: 280px;
-    height: 380px;
-    object-fit: cover;
-    border-radius: 20px;
-    border: 1px solid rgba(120,218,255,.35);
-    box-shadow: 0 0 15px rgba(56,189,248,.4);
-    transition: .4s;
-}
+<script src="script.js"></script>
+<script src="emoji.js"></script>
+<script src="efek.js"></script>
+<script src="musik.js"></script>
 
-.gallery .card img:hover {
-    transform: scale(1.04);
-    box-shadow: 0 0 30px #38bdf8;
-}
-
-/* Tablet */
-@media (max-width: 900px) {
-    .gallery {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-}
-
-/* HP */
-@media (max-width: 600px) {
-    .gallery {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-        padding: 20px 12px;
-    }
-
-    .gallery .card img {
-        height: 280px;
-    }
-
-    .gallery-hero h2 {
-        font-size: 2rem;
-    }
-}
+</body>
+</html>
