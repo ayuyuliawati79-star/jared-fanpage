@@ -1,237 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jared Alexander Reyes Peña Fanpage</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-/* =================================
-   ANIMASI ALA KARTU UCAPAN
-   TANPA MENGUBAH FOTO DAN VIDEO
-================================= */
+<header>
+    <h1>✨ Jared Alexander Reyes Peña Fanpage ✨</h1>
 
-/* BACKGROUND BERKILAU */
-body {
-    background:
-        radial-gradient(ellipse at top, #172d55, transparent 60%),
-        linear-gradient(135deg, #050b19, #0b1730, #101d38);
-    background-attachment: fixed;
-    animation: backgroundFade 1.5s ease;
-}
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="videos.html">Videos</a>
+    </nav>
+</header>
 
-@keyframes backgroundFade {
-    from { opacity: 0; }
-    to { opacity: 1; }
-}
+<section class="hero">
 
-/* BINTANG BERGERAK */
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    opacity: .65;
-    background-image:
-        radial-gradient(2px 2px at 20% 30%, white 50%, transparent),
-        radial-gradient(2px 2px at 80% 20%, #62e0ff 50%, transparent),
-        radial-gradient(1px 1px at 50% 70%, white 50%, transparent),
-        radial-gradient(2px 2px at 90% 80%, #62e0ff 50%, transparent),
-        radial-gradient(1px 1px at 10% 85%, white 50%, transparent);
-    background-size: 250px 250px;
-    animation: bintangJalan 20s linear infinite;
-}
+    <img src="jared1.jpg" alt="Jared Alexander Reyes Peña">
 
-@keyframes bintangJalan {
-    from { background-position: 0 0; }
-    to { background-position: 250px 250px; }
-}
+    <h2 id="typing"></h2>
 
-/* HEADER */
-header {
-    animation: turun 1s ease;
-}
+    <p>
+        Football Player • Content Creator • Inspiration
+    </p>
 
-@keyframes turun {
-    from {
-        opacity: 0;
-        transform: translateY(-35px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
+    <div class="social-links">
 
-header h1 {
-    animation: cahayaJudul 3s infinite alternate;
-}
+        <a href="https://www.instagram.com/jaxpena10" target="_blank">
+            📸 Instagram
+        </a>
 
-@keyframes cahayaJudul {
-    from { text-shadow: 0 0 8px #168bff; }
-    to { text-shadow: 0 0 25px #38bdf8, 0 0 45px #168bff; }
-}
+        <a href="https://vt.tiktok.com/ZSCNe3Hde/" target="_blank">
+            🎵 TikTok
+        </a>
 
-/* NAVBAR */
-nav a {
-    transition: .4s;
-}
+    </div>
 
-nav a:hover {
-    color: #62e0ff;
-    text-shadow: 0 0 15px #38bdf8;
-}
+    <button onclick="toggleMusic()">
+        🎵 Play / Pause Music
+    </button>
 
-/* FOTO UTAMA: UKURAN TETAP */
-.hero img {
-    animation: fotoMuncul 1.2s ease;
-}
+    <audio id="music" loop>
+        <source src="aboutyou.mp3" type="audio/mpeg">
+    </audio>
 
-@keyframes fotoMuncul {
-    from {
-        opacity: 0;
-        filter: brightness(.5);
-    }
-    to {
-        opacity: 1;
-        filter: brightness(1);
-    }
-}
+</section>
 
-/* JUDUL DAN TULISAN */
-.hero h2,
-.hero p {
-    animation: tulisanMuncul 1.2s ease;
-}
+<section class="about">
+    <h2>About Jared Alexander Reyes Peña</h2>
 
-@keyframes tulisanMuncul {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
+    <p>
+        Jared Alexander Reyes Peña, juga dikenal sebagai Jax Peña, adalah seorang aktor, model, dan content creator muda yang dikenal karena bakat, karisma, dan kepribadiannya yang hangat. Dengan pesona yang natural dan semangat yang tinggi, Jared berhasil menarik perhatian banyak penggemar dari berbagai negara.
+    </p>
 
-/* SOSIAL MEDIA */
-.social-links a {
-    transition: .4s;
-}
+    <p>
+        Melalui berbagai aktivitasnya di media sosial, Jared terus menginspirasi para penggemarnya untuk percaya diri, bekerja keras, dan mengejar impian mereka. Kehadirannya yang positif serta dedikasinya dalam berkarya membuatnya menjadi sosok yang disukai dan didukung oleh banyak orang.
+    </p>
+</section>
 
-.social-links a:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 0 25px #38bdf8;
-}
+<section class="quote">
+    <h2>Favorite Quote</h2>
 
-/* TOMBOL */
-button {
-    transition: .3s;
-}
+    <p>
+        "Dream big, work hard, stay humble."
+    </p>
+</section>
 
-button:hover {
-    box-shadow: 0 0 25px #38bdf8;
-    transform: translateY(-4px);
-}
+<section class="stats">
 
-/* ABOUT DAN QUOTE */
-.about,
-.quote {
-    animation: kartuMuncul 1.2s ease both;
-    transition: .4s;
-}
+    <div class="stat-box">
+        <h3>100K+</h3>
+        <p>Fans Worldwide</p>
+    </div>
 
-.quote {
-    animation-delay: .2s;
-}
+    <div class="stat-box">
+        <h3>50+</h3>
+        <p>Projects</p>
+    </div>
 
-@keyframes kartuMuncul {
-    from {
-        opacity: 0;
-        transform: translateY(35px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
+    <div class="stat-box">
+        <h3>10+</h3>
+        <p>Years of Inspiration</p>
+    </div>
 
-.about:hover,
-.quote:hover {
-    border-color: #62e0ff;
-    box-shadow: 0 0 30px rgba(56,189,248,.25);
-}
+</section>
+<footer>
+    <p>© 2026 Jared Alexander Reyes Peña Fanpage</p>
+</footer>
 
-/* STATISTIK */
-.stat-box {
-    animation: statistikMuncul .9s ease both;
-    transition: .4s;
-}
+<script src="script.js"></script>
+<script src="efek.js"></script>
+<script src="musik.js"></script>
 
-.stat-box:nth-child(2) {
-    animation-delay: .2s;
-}
-
-.stat-box:nth-child(3) {
-    animation-delay: .4s;
-}
-
-@keyframes statistikMuncul {
-    from {
-        opacity: 0;
-        transform: translateY(40px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.stat-box:hover {
-    box-shadow: 0 0 30px #168bff;
-}
-
-/* GALERI: UKURAN FOTO TETAP */
-.card {
-    animation: kartuMuncul .9s ease both;
-}
-
-.card img {
-    animation: fotoMuncul 1s ease;
-}
-
-/* VIDEO: UKURAN TETAP */
-.youtube-container iframe {
-    animation: videoMuncul 1.2s ease;
-}
-
-@keyframes videoMuncul {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
-}
-
-/* FOOTER */
-footer {
-    animation: tulisanMuncul 1.2s ease;
-}
-
-/* ANIMASI SCROLL HALUS */
-html {
-    scroll-behavior: smooth;
-}
-
-/* MOBILE */
-@media (max-width: 768px) {
-    header h1 {
-        animation: cahayaJudul 3s infinite alternate;
-    }
-}
-
-/* AKSESIBILITAS */
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        animation: none !important;
-        transition: none !important;
-    }
-}
+</body>
+</html>
