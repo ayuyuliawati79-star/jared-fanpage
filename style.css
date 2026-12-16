@@ -1,8 +1,7 @@
 
 /* =====================================
    JAXPENA FANPAGE
-   MIDNIGHT BLUE + CYAN GLOW
-   WITH SOFT ANIMATIONS
+   MIDNIGHT BLUE ANIMATION THEME
 ===================================== */
 
 * {
@@ -66,13 +65,14 @@ body::after {
 
 header,
 section,
-footer,
-.gallery-page,
-.video-page,
-.video-info {
+footer {
     position: relative;
     z-index: 1;
 }
+
+/* =====================================
+   KEYFRAMES
+===================================== */
 
 @keyframes pageAppear {
     from { opacity: 0; }
@@ -82,17 +82,6 @@ footer,
 @keyframes starsMove {
     from { background-position: 0 0; }
     to { background-position: 250px 250px; }
-}
-
-@keyframes fadeUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
 }
 
 @keyframes slideDown {
@@ -131,11 +120,23 @@ footer,
         box-shadow: 0 0 15px rgba(56,189,248,.4);
     }
     to {
-        box-shadow: 0 0 35px #168bff, 0 0 65px rgba(56,189,248,.35);
+        box-shadow: 0 0 35px #168bff,
+                    0 0 65px rgba(56,189,248,.35);
     }
 }
 
-@keyframes softPulse {
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes softGlow {
     0%, 100% {
         box-shadow: 0 0 15px rgba(56,189,248,.2);
     }
@@ -151,8 +152,8 @@ footer,
 header {
     text-align: center;
     padding: 35px 20px 25px;
-    background: rgba(5, 13, 31, .75);
-    border-bottom: 1px solid rgba(91, 185, 255, .2);
+    background: rgba(5,13,31,.75);
+    border-bottom: 1px solid rgba(91,185,255,.2);
     box-shadow: 0 5px 30px rgba(0,0,0,.25);
     backdrop-filter: blur(15px);
     animation: slideDown 1s ease;
@@ -210,7 +211,7 @@ nav a:hover::after {
 }
 
 /* =====================================
-   HOME / HERO
+   HOME
 ===================================== */
 
 .hero {
@@ -225,11 +226,11 @@ nav a:hover::after {
     border-radius: 25px;
     padding: 5px;
     border: 1px solid rgba(120,218,255,.7);
-    background: linear-gradient(135deg, #38bdf8, #172d55, #8be4ff);
-    box-shadow:
-        0 0 20px rgba(56,189,248,.5),
-        0 0 55px rgba(30,144,255,.2);
-    animation: photoEnter 1.3s ease, photoGlow 3s infinite alternate;
+    background: linear-gradient(135deg,#38bdf8,#172d55,#8be4ff);
+    box-shadow: 0 0 20px rgba(56,189,248,.5),
+                0 0 55px rgba(30,144,255,.2);
+    animation: photoEnter 1.3s ease,
+               photoGlow 3s infinite alternate;
     transition: .5s;
 }
 
@@ -290,7 +291,7 @@ nav a:hover::after {
 ===================================== */
 
 button {
-    background: linear-gradient(135deg, #38bdf8, #2563eb);
+    background: linear-gradient(135deg,#38bdf8,#2563eb);
     color: white;
     border: 1px solid rgba(180,235,255,.5);
     padding: 14px 28px;
@@ -414,15 +415,16 @@ button:active {
 }
 
 /* =====================================
-   GALLERY
+   GALLERY - SESUAI HTML ASLI
 ===================================== */
 
-.gallery-page {
+.gallery-hero {
     text-align: center;
-    padding: 60px 20px;
+    padding: 60px 20px 30px;
+    animation: fadeUp 1s ease both;
 }
 
-.gallery-page h2 {
+.gallery-hero h2 {
     color: #8cddff;
     font-family: Georgia, serif;
     font-size: 2.5rem;
@@ -431,62 +433,58 @@ button:active {
     animation: titleGlow 3s infinite alternate;
 }
 
-.gallery-page > p {
+.gallery-hero p {
     color: #c4d9f5;
-    margin-bottom: 40px;
 }
 
-/* Susunan galeri */
+/* Empat kolom pada layar besar */
 
-.gallery-container,
-.gallery-grid,
 .gallery {
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    justify-items: center;
     gap: 20px;
     width: 100%;
+    max-width: 1250px;
     margin: auto;
+    padding: 25px 20px 60px;
 }
 
-/* Kartu foto */
-
-.card {
-    text-align: center;
-    animation: fadeUp .8s ease both;
+.gallery .card {
+    width: 100%;
+    max-width: 280px;
+    animation: fadeUp .9s ease both;
     transition: .4s;
 }
 
-.card:hover {
+.gallery .card:hover {
     transform: translateY(-8px);
 }
 
-/* Ukuran foto gallery tetap */
-
-.card img {
+.gallery .card img {
+    display: block;
     width: 100%;
-    max-width: 280px;
     height: 380px;
     object-fit: cover;
     border-radius: 20px;
-    transition: .4s;
-    box-shadow: 0 0 15px rgba(56,189,248,.4);
     border: 1px solid rgba(120,218,255,.35);
+    box-shadow: 0 0 15px rgba(56,189,248,.4);
+    transition: .4s;
 }
 
-.card img:hover {
+.gallery .card img:hover {
     transform: scale(1.03);
     box-shadow: 0 0 30px #38bdf8;
 }
 
 /* =====================================
-   VIDEOS
+   VIDEOS - SESUAI HTML ASLI
 ===================================== */
 
 .video-page {
     text-align: center;
     padding: 60px 20px;
+    animation: fadeUp 1s ease both;
 }
 
 .video-page h2 {
@@ -517,6 +515,7 @@ button:active {
 .video-info {
     text-align: center;
     padding: 40px 20px 80px;
+    animation: fadeUp 1.2s ease both;
 }
 
 .video-info h2 {
@@ -534,17 +533,11 @@ button:active {
 .video-info a {
     display: inline-block;
     margin-top: 20px;
-    padding: 12px 25px;
-    background: linear-gradient(135deg, #38bdf8, #2563eb);
-    color: white;
     text-decoration: none;
-    border-radius: 30px;
-    transition: .3s;
 }
 
-.video-info a:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 0 25px #38bdf8;
+.video-info a button {
+    cursor: pointer;
 }
 
 /* =====================================
@@ -558,14 +551,28 @@ footer {
     background: rgba(5,13,31,.8);
     border-top: 1px solid rgba(91,185,255,.2);
     color: #9db8d8;
+    animation: fadeUp 1.5s ease both;
 }
 
 /* =====================================
-   RESPONSIVE
+   RESPONSIVE - TABLET
+===================================== */
+
+@media (max-width: 900px) {
+    .gallery {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .youtube-container iframe {
+        width: 90%;
+    }
+}
+
+/* =====================================
+   RESPONSIVE - HP
 ===================================== */
 
 @media (max-width: 768px) {
-
     header {
         padding: 25px 15px;
     }
@@ -619,14 +626,19 @@ footer {
         width: 85%;
     }
 
-    .gallery-page h2,
+    .gallery-hero h2,
     .video-page h2 {
         font-size: 2rem;
     }
 
-    .card img {
-        max-width: 280px;
-        height: 380px;
+    .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        padding: 20px 12px 40px;
+    }
+
+    .gallery .card img {
+        height: 280px;
     }
 
     .youtube-container iframe {
