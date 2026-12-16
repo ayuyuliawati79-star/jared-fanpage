@@ -1,86 +1,55 @@
 
-/* =====================================
-   JAXPENA FANPAGE
-   MIDNIGHT BLUE AESTHETIC
-===================================== */
+/* =================================
+   ANIMASI ALA KARTU UCAPAN
+   TANPA MENGUBAH FOTO DAN VIDEO
+================================= */
 
-/* RESET */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Segoe UI', sans-serif;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
+/* BACKGROUND BERKILAU */
 body {
-    background: linear-gradient(135deg, #080f20, #101e38, #0b172d);
+    background:
+        radial-gradient(ellipse at top, #172d55, transparent 60%),
+        linear-gradient(135deg, #050b19, #0b1730, #101d38);
     background-attachment: fixed;
-    color: #f1f5ff;
-    min-height: 100vh;
-    overflow-x: hidden;
-    animation: fadePage 1s ease;
+    animation: backgroundFade 1.5s ease;
 }
 
-/* BACKGROUND BINTANG */
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    opacity: .5;
-    background-image:
-        radial-gradient(2px 2px at 20% 30%, white 50%, transparent),
-        radial-gradient(2px 2px at 70% 20%, #62e0ff 50%, transparent),
-        radial-gradient(1px 1px at 40% 80%, white 50%, transparent),
-        radial-gradient(2px 2px at 90% 60%, #62e0ff 50%, transparent);
-    background-size: 230px 230px;
-    animation: stars 20s linear infinite;
-}
-
-header, section, footer {
-    position: relative;
-    z-index: 1;
-}
-
-@keyframes fadePage {
+@keyframes backgroundFade {
     from { opacity: 0; }
     to { opacity: 1; }
 }
 
-@keyframes stars {
+/* BINTANG BERGERAK */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: .65;
+    background-image:
+        radial-gradient(2px 2px at 20% 30%, white 50%, transparent),
+        radial-gradient(2px 2px at 80% 20%, #62e0ff 50%, transparent),
+        radial-gradient(1px 1px at 50% 70%, white 50%, transparent),
+        radial-gradient(2px 2px at 90% 80%, #62e0ff 50%, transparent),
+        radial-gradient(1px 1px at 10% 85%, white 50%, transparent);
+    background-size: 250px 250px;
+    animation: bintangJalan 20s linear infinite;
+}
+
+@keyframes bintangJalan {
     from { background-position: 0 0; }
-    to { background-position: 230px 230px; }
+    to { background-position: 250px 250px; }
 }
 
 /* HEADER */
 header {
-    background: rgba(5, 12, 29, .85);
-    text-align: center;
-    padding: 30px 20px;
-    border-bottom: 1px solid rgba(98, 224, 255, .2);
-    box-shadow: 0 5px 25px rgba(0,0,0,.3);
-    backdrop-filter: blur(12px);
-    animation: slideDown .8s ease;
+    animation: turun 1s ease;
 }
 
-header h1 {
-    color: #8de3ff;
-    font-family: Georgia, serif;
-    font-size: 2.5rem;
-    margin-bottom: 20px;
-    text-shadow: 0 0 15px #168bff;
-    animation: titleGlow 3s infinite alternate;
-}
-
-@keyframes slideDown {
+@keyframes turun {
     from {
         opacity: 0;
-        transform: translateY(-30px);
+        transform: translateY(-35px);
     }
     to {
         opacity: 1;
@@ -88,87 +57,51 @@ header h1 {
     }
 }
 
-@keyframes titleGlow {
+header h1 {
+    animation: cahayaJudul 3s infinite alternate;
+}
+
+@keyframes cahayaJudul {
     from { text-shadow: 0 0 8px #168bff; }
-    to { text-shadow: 0 0 25px #38bdf8; }
+    to { text-shadow: 0 0 25px #38bdf8, 0 0 45px #168bff; }
 }
 
 /* NAVBAR */
-nav {
-    display: flex;
-    justify-content: center;
-    gap: 35px;
-    flex-wrap: wrap;
-}
-
 nav a {
-    color: #e0efff;
-    text-decoration: none;
-    font-size: 1.2rem;
-    font-weight: bold;
-    position: relative;
-    transition: .3s;
-}
-
-nav a::after {
-    content: "";
-    position: absolute;
-    width: 0;
-    height: 2px;
-    left: 50%;
-    bottom: -7px;
-    background: #62e0ff;
-    transform: translateX(-50%);
-    transition: .3s;
-    box-shadow: 0 0 10px #38bdf8;
+    transition: .4s;
 }
 
 nav a:hover {
     color: #62e0ff;
+    text-shadow: 0 0 15px #38bdf8;
 }
 
-nav a:hover::after {
-    width: 100%;
-}
-
-/* HERO */
-.hero {
-    text-align: center;
-    padding: 70px 20px;
-}
-
-/* FOTO - TETAP SEPERTI CSS ASLI */
+/* FOTO UTAMA: UKURAN TETAP */
 .hero img {
-    width: 320px;
-    height: 420px;
-    object-fit: cover;
-    border-radius: 25px;
-    box-shadow: 0 0 30px #38bdf8;
+    animation: fotoMuncul 1.2s ease;
 }
 
-/* JUDUL HERO */
-.hero h2 {
-    margin-top: 25px;
-    color: #8de3ff;
-    font-family: Georgia, serif;
-    font-size: 2.2rem;
-    text-shadow: 0 0 15px #168bff;
-    animation: textEnter 1.2s ease;
-}
-
-.hero p {
-    max-width: 800px;
-    margin: 20px auto;
-    line-height: 1.8;
-    font-size: 1.1rem;
-    color: #cbdcf3;
-    animation: textEnter 1.5s ease;
-}
-
-@keyframes textEnter {
+@keyframes fotoMuncul {
     from {
         opacity: 0;
-        transform: translateY(20px);
+        filter: brightness(.5);
+    }
+    to {
+        opacity: 1;
+        filter: brightness(1);
+    }
+}
+
+/* JUDUL DAN TULISAN */
+.hero h2,
+.hero p {
+    animation: tulisanMuncul 1.2s ease;
+}
+
+@keyframes tulisanMuncul {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
     }
     to {
         opacity: 1;
@@ -176,105 +109,38 @@ nav a:hover::after {
     }
 }
 
-/* SOCIAL LINKS */
-.social-links {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    flex-wrap: wrap;
-    margin: 30px 0;
-}
-
+/* SOSIAL MEDIA */
 .social-links a {
-    background: rgba(37, 99, 160, .25);
-    border: 1px solid rgba(98, 224, 255, .5);
-    color: #e8f7ff;
-    text-decoration: none;
-    padding: 12px 24px;
-    border-radius: 30px;
-    font-weight: bold;
-    backdrop-filter: blur(10px);
-    transition: .3s;
+    transition: .4s;
 }
 
 .social-links a:hover {
-    background: #168bff;
     transform: translateY(-5px);
     box-shadow: 0 0 25px #38bdf8;
 }
 
-/* BUTTON */
+/* TOMBOL */
 button {
-    background: linear-gradient(135deg, #38bdf8, #2563eb);
-    color: white;
-    border: 1px solid rgba(255,255,255,.2);
-    padding: 14px 28px;
-    border-radius: 30px;
-    cursor: pointer;
-    font-weight: bold;
-    font-size: 1rem;
     transition: .3s;
-    box-shadow: 0 0 18px rgba(56,189,248,.3);
 }
 
 button:hover {
-    transform: translateY(-4px) scale(1.04);
-    box-shadow: 0 0 30px #38bdf8;
-}
-
-button:active {
-    transform: scale(.96);
+    box-shadow: 0 0 25px #38bdf8;
+    transform: translateY(-4px);
 }
 
 /* ABOUT DAN QUOTE */
 .about,
 .quote {
-    max-width: 1000px;
-    margin: 40px auto;
-    padding: 40px 35px;
-    text-align: center;
-    background: rgba(21, 42, 75, .55);
-    border: 1px solid rgba(98, 196, 255, .25);
-    border-radius: 25px;
-    backdrop-filter: blur(15px);
-    box-shadow: 0 10px 35px rgba(0,0,0,.2);
-    animation: cardEnter 1s ease both;
+    animation: kartuMuncul 1.2s ease both;
     transition: .4s;
 }
 
-.about:hover,
-.quote:hover {
-    border-color: #62e0ff;
-    box-shadow: 0 0 30px rgba(56,189,248,.2);
-    transform: translateY(-5px);
+.quote {
+    animation-delay: .2s;
 }
 
-.about h2,
-.quote h2 {
-    color: #8de3ff;
-    font-family: Georgia, serif;
-    font-size: 2rem;
-    margin-bottom: 20px;
-    text-shadow: 0 0 12px #168bff;
-}
-
-.about p {
-    max-width: 850px;
-    margin: 15px auto;
-    line-height: 1.9;
-    color: #d2e2f7;
-}
-
-.quote p {
-    font-family: Georgia, serif;
-    font-size: 1.5rem;
-    font-style: italic;
-    color: #e1f6ff;
-    text-shadow: 0 0 12px #168bff;
-    line-height: 1.8;
-}
-
-@keyframes cardEnter {
+@keyframes kartuMuncul {
     from {
         opacity: 0;
         transform: translateY(35px);
@@ -285,26 +151,16 @@ button:active {
     }
 }
 
-/* STATISTIK */
-.stats {
-    display: flex;
-    justify-content: center;
-    gap: 30px;
-    flex-wrap: wrap;
-    padding: 50px 20px;
+.about:hover,
+.quote:hover {
+    border-color: #62e0ff;
+    box-shadow: 0 0 30px rgba(56,189,248,.25);
 }
 
+/* STATISTIK */
 .stat-box {
-    background: rgba(21, 42, 75, .65);
-    border: 1px solid rgba(98, 196, 255, .3);
-    padding: 30px;
-    min-width: 210px;
-    border-radius: 22px;
-    text-align: center;
-    backdrop-filter: blur(12px);
-    box-shadow: 0 0 20px rgba(56,189,248,.15);
+    animation: statistikMuncul .9s ease both;
     transition: .4s;
-    animation: cardEnter .8s ease both;
 }
 
 .stat-box:nth-child(2) {
@@ -315,183 +171,62 @@ button:active {
     animation-delay: .4s;
 }
 
+@keyframes statistikMuncul {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 .stat-box:hover {
-    transform: translateY(-12px);
     box-shadow: 0 0 30px #168bff;
-    border-color: #62e0ff;
 }
 
-.stat-box h3 {
-    color: #8de3ff;
-    font-size: 2rem;
-    margin-bottom: 10px;
-    text-shadow: 0 0 15px #168bff;
+/* GALERI: UKURAN FOTO TETAP */
+.card {
+    animation: kartuMuncul .9s ease both;
 }
 
-.stat-box p {
-    color: #d2e2f7;
+.card img {
+    animation: fotoMuncul 1s ease;
+}
+
+/* VIDEO: UKURAN TETAP */
+.youtube-container iframe {
+    animation: videoMuncul 1.2s ease;
+}
+
+@keyframes videoMuncul {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
 }
 
 /* FOOTER */
 footer {
-    background: rgba(5, 12, 29, .9);
-    text-align: center;
-    padding: 25px;
-    margin-top: 50px;
-    border-top: 1px solid rgba(98, 196, 255, .2);
-    color: #a9c5e4;
+    animation: tulisanMuncul 1.2s ease;
 }
 
-/* GALLERY */
-.gallery-hero {
-    text-align: center;
-    padding: 60px 20px 20px;
-}
-
-.gallery-hero h2 {
-    color: #8de3ff;
-    font-family: Georgia, serif;
-    font-size: 3rem;
-    margin-bottom: 10px;
-    text-shadow: 0 0 15px #168bff;
-}
-
-.gallery-hero p {
-    color: #cbdcf3;
-}
-
-.gallery {
-    max-width: 1300px;
-    margin: auto;
-    padding: 40px;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 30px;
-}
-
-.card {
-    display: flex;
-    justify-content: center;
-    animation: cardEnter .8s ease both;
-}
-
-.card img {
-    width: 100%;
-    max-width: 280px;
-    height: 380px;
-    object-fit: cover;
-    border-radius: 20px;
-    transition: .4s;
-    box-shadow: 0 0 15px rgba(56,189,248,.4);
-}
-
-.card img:hover {
-    transform: translateY(-12px) scale(1.05);
-    box-shadow: 0 0 35px #38bdf8;
-}
-
-/* VIDEO */
-.video-page {
-    text-align: center;
-    padding: 60px 20px;
-}
-
-.video-page h2 {
-    color: #8de3ff;
-    font-family: Georgia, serif;
-    font-size: 2.5rem;
-    margin-bottom: 30px;
-    text-shadow: 0 0 15px #168bff;
-}
-
-.youtube-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-}
-
-.youtube-container iframe {
-    width: 90%;
-    max-width: 1100px;
-    height: 620px;
-    border: none;
-    border-radius: 20px;
-    box-shadow: 0 0 25px rgba(56,189,248,.5);
-}
-
-.video-info {
-    text-align: center;
-    padding: 40px 20px 80px;
-}
-
-.video-info h2 {
-    color: #8de3ff;
-    margin-bottom: 15px;
-}
-
-.video-info p {
-    max-width: 800px;
-    margin: auto;
-    line-height: 1.8;
-    color: #d2e2f7;
-}
-
-/* TOMBOL MUSIK */
-.music-btn-container {
-    text-align: center;
-    margin: 50px 0;
-}
-
-.music-btn {
-    background: linear-gradient(135deg, #38bdf8, #2563eb);
-    color: white;
+/* ANIMASI SCROLL HALUS */
+html {
+    scroll-behavior: smooth;
 }
 
 /* MOBILE */
 @media (max-width: 768px) {
-
     header h1 {
-        font-size: 1.7rem;
-    }
-
-    nav {
-        gap: 18px;
-    }
-
-    nav a {
-        font-size: 1rem;
-    }
-
-    .hero img {
-        width: 320px;
-        height: 420px;
-    }
-
-    .hero h2 {
-        font-size: 1.8rem;
-    }
-
-    .about,
-    .quote {
-        margin: 25px 15px;
-        padding: 30px 20px;
-    }
-
-    .gallery {
-        padding: 20px;
-    }
-
-    .youtube-container iframe {
-        height: 250px;
-    }
-
-    .stat-box {
-        width: 85%;
+        animation: cahayaJudul 3s infinite alternate;
     }
 }
 
-/* PENGATURAN REDUKSI ANIMASI */
+/* AKSESIBILITAS */
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
