@@ -346,3 +346,276 @@ footer{
     .gallery{
         padding:20px;
     }
+
+/* =================================
+   ANIMASI FANPAGE JAXPENA
+================================= */
+
+/* Animasi halaman saat dibuka */
+body {
+    animation: pageEnter 1s ease;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* HEADER */
+header {
+    animation: slideDown 0.8s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* NAVBAR */
+nav a {
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -8px;
+    width: 0;
+    height: 3px;
+    background: #38bdf8;
+    border-radius: 10px;
+    transition: 0.3s ease;
+    transform: translateX(-50%);
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* FOTO HERO */
+.hero img {
+    animation: fotoMasuk 1.2s ease, fotoGlow 3s infinite alternate;
+    transition: 0.5s ease;
+}
+
+.hero img:hover {
+    transform: scale(1.05) rotate(2deg);
+}
+
+@keyframes fotoMasuk {
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes fotoGlow {
+    from {
+        box-shadow: 0 0 15px #38bdf8;
+    }
+    to {
+        box-shadow: 0 0 40px #38bdf8, 0 0 65px rgba(56,189,248,.4);
+    }
+}
+
+/* JUDUL HERO */
+.hero h2,
+.gallery-hero h2,
+.video-page h2 {
+    animation: textMasuk 1s ease;
+}
+
+@keyframes textMasuk {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* PARAGRAF */
+.hero p,
+.about p,
+.quote p,
+.video-info p {
+    animation: muncul 1.5s ease;
+}
+
+@keyframes muncul {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* FOTO GALLERY */
+.card {
+    animation: galleryMasuk 0.8s ease both;
+}
+
+.card:nth-child(1) { animation-delay: .1s; }
+.card:nth-child(2) { animation-delay: .2s; }
+.card:nth-child(3) { animation-delay: .3s; }
+.card:nth-child(4) { animation-delay: .4s; }
+.card:nth-child(5) { animation-delay: .5s; }
+.card:nth-child(6) { animation-delay: .6s; }
+
+@keyframes galleryMasuk {
+    from {
+        opacity: 0;
+        transform: translateY(50px) scale(.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.card img {
+    transition: transform .5s ease, box-shadow .5s ease;
+}
+
+.card img:hover {
+    transform: translateY(-12px) scale(1.06) rotate(1deg);
+}
+
+/* TOMBOL */
+button,
+.social-links a {
+    transition: all .3s ease;
+}
+
+button:hover,
+.social-links a:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 0 25px #38bdf8;
+}
+
+button:active,
+.social-links a:active {
+    transform: scale(.95);
+}
+
+/* ABOUT DAN QUOTE */
+.about,
+.quote,
+.facts {
+    animation: sectionMasuk 1s ease both;
+}
+
+@keyframes sectionMasuk {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* STATISTIK */
+.stat-box {
+    animation: statMasuk .8s ease both;
+}
+
+.stat-box:nth-child(1) { animation-delay: .1s; }
+.stat-box:nth-child(2) { animation-delay: .3s; }
+.stat-box:nth-child(3) { animation-delay: .5s; }
+
+@keyframes statMasuk {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* VIDEO */
+.youtube-container iframe {
+    animation: videoMasuk 1s ease;
+    transition: .4s ease;
+}
+
+.youtube-container iframe:hover {
+    box-shadow: 0 0 40px #38bdf8;
+}
+
+@keyframes videoMasuk {
+    from {
+        opacity: 0;
+        transform: scale(.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* FOOTER */
+footer {
+    animation: footerMasuk 1.2s ease;
+}
+
+@keyframes footerMasuk {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* SCROLL HALUS */
+html {
+    scroll-behavior: smooth;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    .hero img {
+        animation: fotoMasuk 1s ease;
+    }
+
+    .youtube-container iframe {
+        height: 250px;
+    }
+
+    .gallery {
+        gap: 20px;
+    }
+}
+
+/* MENGHORMATI PENGATURAN REDUKSI ANIMASI */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
