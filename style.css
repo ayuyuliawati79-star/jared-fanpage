@@ -1,6 +1,7 @@
+
 /* =====================================
-   JAXPENA FANPAGE
-   MIDNIGHT BLUE ANIMATION THEME
+   JARED FANPAGE
+   MIDNIGHT BLUE & ELECTRIC CYAN
 ===================================== */
 
 * {
@@ -15,19 +16,20 @@ html {
 }
 
 body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
     background:
         radial-gradient(ellipse at 50% 0%, #172d55 0%, transparent 55%),
         linear-gradient(135deg, #050b19, #0b1730, #101d38);
     background-attachment: fixed;
     color: #eef6ff;
-    min-height: 100vh;
     overflow-x: hidden;
     position: relative;
-    animation: pageAppear 1.2s ease;
 }
 
 /* =====================================
-   ANIMASI BINTANG
+   BACKGROUND STARS
 ===================================== */
 
 body::before {
@@ -69,24 +71,15 @@ footer {
     z-index: 1;
 }
 
-/* =====================================
-   KEYFRAMES
-===================================== */
-
-@keyframes pageAppear {
-    from { opacity: 0; }
-    to { opacity: 1; }
-}
-
 @keyframes starsMove {
     from { background-position: 0 0; }
     to { background-position: 250px 250px; }
 }
 
-@keyframes slideDown {
+@keyframes fadeUp {
     from {
         opacity: 0;
-        transform: translateY(-35px);
+        transform: translateY(25px);
     }
     to {
         opacity: 1;
@@ -95,52 +88,21 @@ footer {
 }
 
 @keyframes titleGlow {
-    from {
-        text-shadow: 0 0 8px #168bff;
-    }
+    from { text-shadow: 0 0 8px #168bff; }
     to {
-        text-shadow: 0 0 25px #38bdf8, 0 0 45px #168bff;
+        text-shadow: 0 0 25px #38bdf8,
+                     0 0 45px #168bff;
     }
 }
 
-@keyframes photoEnter {
+@keyframes messageAppear {
     from {
         opacity: 0;
-        transform: scale(.8) translateY(35px);
-    }
-    to {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-    }
-}
-
-@keyframes photoGlow {
-    from {
-        box-shadow: 0 0 15px rgba(56,189,248,.4);
-    }
-    to {
-        box-shadow: 0 0 35px #168bff,
-                    0 0 65px rgba(56,189,248,.35);
-    }
-}
-
-@keyframes fadeUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
+        transform: translateY(15px);
     }
     to {
         opacity: 1;
         transform: translateY(0);
-    }
-}
-
-@keyframes softGlow {
-    0%, 100% {
-        box-shadow: 0 0 15px rgba(56,189,248,.2);
-    }
-    50% {
-        box-shadow: 0 0 30px rgba(56,189,248,.5);
     }
 }
 
@@ -150,21 +112,21 @@ footer {
 
 header {
     text-align: center;
-    padding: 35px 20px 25px;
-    background: rgba(5,13,31,.75);
+    padding: 25px 20px;
+    background: rgba(5,13,31,.85);
     border-bottom: 1px solid rgba(91,185,255,.2);
     box-shadow: 0 5px 30px rgba(0,0,0,.25);
     backdrop-filter: blur(15px);
-    animation: slideDown 1s ease;
+    animation: fadeUp 1s ease;
 }
 
 header h1 {
     color: #a6e5ff;
     font-family: Georgia, serif;
-    font-size: clamp(1.5rem, 4vw, 2.7rem);
-    margin-bottom: 25px;
-    text-shadow: 0 0 15px #168bff;
-    animation: titleGlow 3s ease-in-out infinite alternate;
+    font-size: clamp(22px, 3.5vw, 38px);
+    line-height: 1.4;
+    margin-bottom: 20px;
+    animation: titleGlow 3s infinite alternate;
 }
 
 /* =====================================
@@ -174,14 +136,15 @@ header h1 {
 nav {
     display: flex;
     justify-content: center;
+    align-items: center;
     flex-wrap: wrap;
-    gap: 35px;
+    gap: 38px;
 }
 
 nav a {
     color: #dcecff;
     text-decoration: none;
-    font-size: 1.05rem;
+    font-size: 16px;
     font-weight: 600;
     position: relative;
     transition: .3s;
@@ -210,48 +173,51 @@ nav a:hover::after {
 }
 
 /* =====================================
-   HOME
+   HOME / HERO
 ===================================== */
 
 .hero {
     text-align: center;
-    padding: 75px 20px 85px;
+    padding: 60px 20px 70px;
+    max-width: 1100px;
+    width: 100%;
+    margin: auto;
 }
 
 .hero img {
-    width: 280px;
-    height: 370px;
+    display: block;
+    width: 255px;
+    height: 340px;
     object-fit: cover;
+    margin: auto;
     border-radius: 25px;
     padding: 5px;
     border: 1px solid rgba(120,218,255,.7);
     background: linear-gradient(135deg,#38bdf8,#172d55,#8be4ff);
-    box-shadow: 0 0 20px rgba(56,189,248,.5),
-                0 0 55px rgba(30,144,255,.2);
-    animation: photoEnter 1.3s ease,
-               photoGlow 3s infinite alternate;
-    transition: .5s;
+    box-shadow: 0 0 25px rgba(56,189,248,.5);
+    transition: .4s;
+    animation: fadeUp 1s ease;
 }
 
 .hero img:hover {
-    transform: scale(1.04) rotate(1deg);
+    transform: scale(1.04);
+    box-shadow: 0 0 35px #38bdf8;
 }
 
 .hero h2 {
     color: #a6e5ff;
     font-family: Georgia, serif;
-    font-size: 2.2rem;
-    margin-top: 30px;
+    font-size: clamp(25px, 3vw, 38px);
+    margin-top: 25px;
+    margin-bottom: 12px;
     text-shadow: 0 0 15px #168bff;
-    min-height: 45px;
 }
 
 .hero > p {
     color: #c4d9f5;
-    margin-top: 15px;
-    font-size: 1.05rem;
+    margin: 12px 0 28px;
+    font-size: 15px;
     letter-spacing: 2px;
-    animation: fadeUp 1.5s ease both;
 }
 
 /* =====================================
@@ -261,20 +227,21 @@ nav a:hover::after {
 .social-links {
     display: flex;
     justify-content: center;
-    gap: 18px;
+    gap: 15px;
     flex-wrap: wrap;
-    margin: 35px 0;
+    margin: 25px 0;
 }
 
 .social-links a {
+    min-width: 155px;
+    text-align: center;
     background: rgba(37,99,160,.2);
     border: 1px solid rgba(91,196,255,.55);
     color: #dff6ff;
     text-decoration: none;
-    padding: 13px 25px;
+    padding: 13px 22px;
     border-radius: 30px;
     backdrop-filter: blur(10px);
-    box-shadow: 0 0 15px rgba(56,189,248,.1);
     transition: .35s;
 }
 
@@ -297,36 +264,32 @@ button {
     border-radius: 30px;
     cursor: pointer;
     font-weight: bold;
-    font-size: 1rem;
+    font-size: 15px;
     box-shadow: 0 0 18px rgba(56,189,248,.3);
     transition: .35s;
 }
 
 button:hover {
-    transform: translateY(-4px) scale(1.04);
+    transform: translateY(-4px);
     box-shadow: 0 0 30px #38bdf8;
 }
 
-button:active {
-    transform: scale(.96);
-}
-
 /* =====================================
-   ABOUT DAN QUOTE
+   ABOUT
 ===================================== */
 
 .about,
 .quote {
+    width: calc(100% - 40px);
     max-width: 1000px;
-    margin: 35px auto;
-    padding: 40px 35px;
+    margin: 30px auto;
+    padding: 40px 45px;
     text-align: center;
     background: rgba(21,42,75,.48);
     border: 1px solid rgba(107,196,255,.22);
     border-radius: 25px;
     backdrop-filter: blur(15px);
     box-shadow: 0 10px 40px rgba(0,0,0,.2);
-    animation: fadeUp 1s ease both;
     transition: .4s;
 }
 
@@ -341,7 +304,7 @@ button:active {
 .quote h2 {
     color: #8cddff;
     font-family: Georgia, serif;
-    font-size: 2rem;
+    font-size: 28px;
     margin-bottom: 25px;
     text-shadow: 0 0 12px rgba(56,189,248,.5);
 }
@@ -351,60 +314,59 @@ button:active {
     line-height: 1.9;
     margin: 15px auto;
     max-width: 850px;
-    font-size: 1rem;
+    font-size: 16px;
+    text-align: justify;
 }
 
 .quote p {
     color: #dff6ff;
     font-family: Georgia, serif;
-    font-size: 1.5rem;
+    font-size: 22px;
     font-style: italic;
     line-height: 1.8;
     text-shadow: 0 0 12px #168bff;
 }
 
 /* =====================================
-   STATISTIK
+   STATISTICS
 ===================================== */
 
 .stats {
-    display: flex;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
     gap: 25px;
-    flex-wrap: wrap;
-    padding: 60px 20px;
+    width: 100%;
+    max-width: 1050px;
+    margin: auto;
+    padding: 45px 20px 65px;
 }
 
 .stat-box {
-    min-width: 210px;
-    padding: 30px 25px;
+    min-width: 0;
+    min-height: 175px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
     text-align: center;
+    padding: 25px;
     background: rgba(21,42,75,.65);
     border: 1px solid rgba(91,196,255,.35);
     border-radius: 22px;
     backdrop-filter: blur(12px);
     box-shadow: 0 0 20px rgba(56,189,248,.12);
-    animation: fadeUp .9s ease both;
     transition: .4s;
 }
 
-.stat-box:nth-child(2) {
-    animation-delay: .2s;
-}
-
-.stat-box:nth-child(3) {
-    animation-delay: .4s;
-}
-
 .stat-box:hover {
-    transform: translateY(-12px);
+    transform: translateY(-10px);
     border-color: #62d9ff;
     box-shadow: 0 0 30px rgba(56,189,248,.4);
 }
 
 .stat-box h3 {
     color: #8cddff;
-    font-size: 2.3rem;
+    font-size: 40px;
     margin-bottom: 12px;
     text-shadow: 0 0 15px #168bff;
 }
@@ -420,13 +382,13 @@ button:active {
 .gallery-hero {
     text-align: center;
     padding: 60px 20px 30px;
-    animation: fadeUp 1s ease both;
+    animation: fadeUp 1s ease;
 }
 
 .gallery-hero h2 {
     color: #8cddff;
     font-family: Georgia, serif;
-    font-size: 2.5rem;
+    font-size: 38px;
     margin-bottom: 15px;
     text-shadow: 0 0 15px #168bff;
     animation: titleGlow 3s infinite alternate;
@@ -450,8 +412,8 @@ button:active {
 .gallery .card {
     width: 100%;
     max-width: 280px;
-    animation: fadeUp .9s ease both;
     transition: .4s;
+    animation: fadeUp .9s ease;
 }
 
 .gallery .card:hover {
@@ -481,12 +443,13 @@ button:active {
 .video-page {
     text-align: center;
     padding: 60px 20px;
-    animation: fadeUp 1s ease both;
+    animation: fadeUp 1s ease;
 }
 
 .video-page h2 {
     color: #38bdf8;
-    font-size: 2.5rem;
+    font-family: Georgia, serif;
+    font-size: 38px;
     margin-bottom: 30px;
     text-shadow: 0 0 15px #168bff;
     animation: titleGlow 3s infinite alternate;
@@ -506,13 +469,11 @@ button:active {
     border: none;
     border-radius: 20px;
     box-shadow: 0 0 25px rgba(56,189,248,.5);
-    animation: fadeUp 1.2s ease both;
 }
 
 .video-info {
     text-align: center;
     padding: 40px 20px 80px;
-    animation: fadeUp 1.2s ease both;
 }
 
 .video-info h2 {
@@ -533,8 +494,35 @@ button:active {
     text-decoration: none;
 }
 
-.video-info a button {
+/* =====================================
+   FLOATING MUSIC BUTTON
+===================================== */
+
+.music-toggle {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 9999;
+    width: 58px;
+    height: 58px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid #79dcff;
+    background: linear-gradient(135deg, #38caff, #2869ed);
+    color: white;
+    font-size: 28px;
+    box-shadow: 0 0 15px rgba(56,189,248,.6),
+                0 0 30px rgba(37,99,235,.3);
     cursor: pointer;
+    transition: .35s;
+}
+
+.music-toggle:hover {
+    transform: scale(1.12) rotate(12deg);
+    box-shadow: 0 0 30px #38bdf8;
 }
 
 /* =====================================
@@ -542,31 +530,22 @@ button:active {
 ===================================== */
 
 .message-section {
-    padding: 70px 20px;
+    width: 100%;
+    padding: 65px 20px;
     background: transparent;
-    color: #d9edff;
-    position: relative;
-    z-index: 1;
 }
 
 .message-container {
     width: 100%;
-    max-width: 750px;
+    max-width: 720px;
     margin: auto;
     padding: 40px;
     text-align: center;
-    background: rgba(18, 39, 72, 0.75);
-    border: 1px solid rgba(76, 190, 255, 0.35);
+    background: rgba(18,39,72,.75);
+    border: 1px solid rgba(76,190,255,.35);
     border-radius: 25px;
     backdrop-filter: blur(15px);
-    box-shadow: 0 0 30px rgba(39, 157, 255, 0.12);
-    animation: fadeUp 1s ease both;
-    transition: .4s;
-}
-
-.message-container:hover {
-    border-color: rgba(91,196,255,.7);
-    box-shadow: 0 0 30px rgba(56,189,248,.2);
+    box-shadow: 0 0 30px rgba(39,157,255,.12);
 }
 
 .message-icon {
@@ -580,14 +559,13 @@ button:active {
     color: #9cddff;
     font-family: Georgia, serif;
     font-size: 30px;
-    text-shadow: 0 0 15px #299fff;
     margin: 12px 0;
+    text-shadow: 0 0 15px #299fff;
 }
 
 .message-subtitle {
     color: #b5cce9;
     margin-bottom: 30px;
-    font-size: 15px;
 }
 
 #messageForm {
@@ -599,16 +577,15 @@ button:active {
 
 #messageForm input,
 #messageForm textarea {
-    display: block;
     width: 100%;
     padding: 15px;
     border-radius: 12px;
     border: 1px solid #347db4;
     outline: none;
-    background: rgba(5, 19, 43, 0.85);
+    background: rgba(5,19,43,.85);
     color: white;
-    font-family: inherit;
     font-size: 15px;
+    font-family: inherit;
     transition: .3s;
 }
 
@@ -625,30 +602,16 @@ button:active {
 #messageForm input:focus,
 #messageForm textarea:focus {
     border-color: #5bcaff;
-    box-shadow: 0 0 12px rgba(65, 183, 255, 0.3);
+    box-shadow: 0 0 12px rgba(65,183,255,.3);
 }
 
 #messageForm button {
     width: 100%;
-    padding: 14px;
-    border: none;
-    border-radius: 30px;
-    background: linear-gradient(120deg, #36c5f5, #2869ed);
-    color: white;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: .3s;
-}
-
-#messageForm button:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 0 20px #299fff;
 }
 
 .message-divider {
     height: 1px;
-    background: rgba(100, 190, 255, 0.25);
+    background: rgba(100,190,255,.25);
     margin: 35px 0;
 }
 
@@ -664,9 +627,9 @@ button:active {
     padding: 18px;
     margin-top: 15px;
     border-radius: 15px;
-    background: rgba(5, 22, 48, 0.8);
-    border: 1px solid rgba(75, 180, 255, 0.3);
-    animation: messageAppear 0.5s ease;
+    background: rgba(5,22,48,.8);
+    border: 1px solid rgba(75,180,255,.3);
+    animation: messageAppear .5s ease;
     overflow-wrap: anywhere;
 }
 
@@ -682,425 +645,47 @@ button:active {
     overflow-wrap: anywhere;
 }
 
-@keyframes messageAppear {
-    from {
-        opacity: 0;
-        transform: translateY(15px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
 /* =====================================
-   FOOTER
+   SAME FOOTER ALL PAGES
 ===================================== */
 
 footer {
+    width: 100%;
+    margin-top: auto;
+    padding: 28px 20px;
     text-align: center;
-    padding: 30px 20px;
-    margin-top: 40px;
-    background: rgba(5,13,31,.8);
-    border-top: 1px solid rgba(91,185,255,.2);
-    color: #9db8d8;
-    animation: fadeUp 1.5s ease both;
+    background: rgba(5,15,35,.95);
+    border-top: 1px solid rgba(56,189,248,.25);
+    box-shadow: 0 -5px 25px rgba(0,100,255,.08);
+}
+
+footer p {
+    color: #b8cce8;
+    font-size: 14px;
+    margin: 0;
+    letter-spacing: .5px;
+}
+
+footer p span {
+    color: #7ddcff;
 }
 
 /* =====================================
-   RESPONSIVE - TABLET
+   TABLET
 ===================================== */
 
 @media (max-width: 900px) {
     .gallery {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0,1fr));
     }
 
     .youtube-container iframe {
-        width: 90%;
+        height: 500px;
     }
 }
 
 /* =====================================
-   RESPONSIVE - HP
-===================================== */
-
-@media (max-width: 768px) {
-    header {
-        padding: 25px 15px;
-    }
-
-    header h1 {
-        font-size: 1.7rem;
-        line-height: 1.5;
-    }
-
-    nav {
-        gap: 22px;
-    }
-
-    nav a {
-        font-size: .95rem;
-    }
-
-    .hero {
-        padding: 50px 18px;
-    }
-
-    .hero img {
-        width: 230px;
-        height: 310px;
-    }
-
-    .hero h2 {
-        font-size: 1.8rem;
-    }
-
-    .about,
-    .quote {
-        margin: 25px 15px;
-        padding: 30px 22px;
-    }
-
-    .about h2,
-    .quote h2 {
-        font-size: 1.6rem;
-    }
-
-    .quote p {
-        font-size: 1.2rem;
-    }
-
-    .stats {
-        gap: 18px;
-    }
-
-    .stat-box {
-        width: 85%;
-    }
-
-    .gallery-hero h2,
-    .video-page h2 {
-        font-size: 2rem;
-    }
-
-    .gallery {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-        padding: 20px 12px 40px;
-    }
-
-    .gallery .card img {
-        height: 280px;
-    }
-
-    .youtube-container iframe {
-        width: 90%;
-        height: 620px;
-    }
-
-    .message-section {
-        padding: 45px 15px;
-    }
-
-    .message-container {
-        padding: 25px 18px;
-    }
-
-    .message-container h2 {
-        font-size: 25px;
-    }
-}
-
-/* =====================================
-   AKSESIBILITAS
-===================================== */
-
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
-        scroll-behavior: auto !important;
-    }
-}
-
-/* =====================================
-   FLOATING MUSIC BUTTON
-===================================== */
-
-.music-toggle {
-    position: fixed;
-    right: 25px;
-    bottom: 25px;
-    z-index: 9999;
-
-    width: 58px;
-    height: 58px;
-    padding: 0;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 50%;
-    border: 1px solid #79dcff;
-
-    background: linear-gradient(135deg, #38caff, #2869ed);
-    color: white;
-
-    font-size: 28px;
-    box-shadow:
-        0 0 15px rgba(56,189,248,.6),
-        0 0 30px rgba(37,99,235,.3);
-
-    cursor: pointer;
-    transition: .35s;
-}
-
-.music-toggle:hover {
-    transform: scale(1.12) rotate(12deg);
-    box-shadow: 0 0 30px #38bdf8;
-}
-
-/* =====================================
-   HERO LAYOUT REFINEMENT
-===================================== */
-
-.hero {
-    padding: 65px 20px 75px;
-}
-
-.hero img {
-    display: block;
-    margin: 0 auto;
-}
-
-.hero h2 {
-    margin-top: 28px;
-    margin-bottom: 12px;
-}
-
-.hero > p {
-    margin-bottom: 30px;
-}
-
-/* =====================================
-   SECTION SPACING
-===================================== */
-
-.about,
-.quote {
-    max-width: 1050px;
-    margin: 35px auto;
-}
-
-.stats {
-    padding: 55px 20px 70px;
-}
-
-/* =====================================
-   MESSAGE SECTION REFINEMENT
-===================================== */
-
-.message-section {
-    padding: 65px 20px;
-}
-
-.message-container {
-    max-width: 720px;
-    margin: auto;
-}
-
-/* =====================================
-   MOBILE RESPONSIVE
-===================================== */
-
-@media (max-width: 768px) {
-    .music-toggle {
-        width: 52px;
-        height: 52px;
-        right: 17px;
-        bottom: 17px;
-        font-size: 25px;
-    }
-
-    .hero {
-        padding: 45px 18px 55px;
-    }
-
-    .about,
-    .quote {
-        margin: 22px 15px;
-    }
-
-    .stats {
-        padding: 35px 15px 50px;
-    }
-
-    .message-section {
-        padding: 40px 15px;
-    }
-}
-
-/* =====================================
-   FINAL HOMEPAGE DESIGN
-   JARED FANPAGE
-===================================== */
-
-/* HEADER */
-header {
-    padding: 22px 20px;
-}
-
-header h1 {
-    font-size: clamp(24px, 3.5vw, 42px);
-    line-height: 1.3;
-    margin-bottom: 20px;
-}
-
-/* NAVIGATION */
-nav {
-    gap: 38px;
-}
-
-nav a {
-    font-size: 16px;
-    letter-spacing: .4px;
-}
-
-/* HERO */
-.hero {
-    padding: 55px 20px 65px;
-    max-width: 1100px;
-    margin: auto;
-}
-
-.hero img {
-    width: 255px;
-    height: 340px;
-    object-fit: cover;
-    margin: 0 auto;
-    border-radius: 25px;
-}
-
-.hero h2 {
-    font-size: clamp(26px, 3vw, 38px);
-    margin-top: 25px;
-    margin-bottom: 12px;
-}
-
-.hero > p {
-    font-size: 16px;
-    letter-spacing: 2px;
-    margin-top: 10px;
-    margin-bottom: 28px;
-}
-
-/* SOCIAL MEDIA */
-.social-links {
-    justify-content: center;
-    gap: 18px;
-    margin: 25px 0;
-}
-
-.social-links a {
-    min-width: 155px;
-    padding: 13px 22px;
-    text-align: center;
-    border-radius: 30px;
-}
-
-/* ABOUT */
-.about {
-    max-width: 1000px;
-    margin: 20px auto 35px;
-    padding: 42px 50px;
-    border-radius: 25px;
-}
-
-.about h2 {
-    font-size: 29px;
-    margin-bottom: 25px;
-}
-
-.about p {
-    font-size: 16px;
-    line-height: 1.9;
-    text-align: justify;
-    margin-bottom: 15px;
-}
-
-/* QUOTE */
-.quote {
-    max-width: 1000px;
-    margin: 35px auto;
-    padding: 38px 30px;
-}
-
-.quote h2 {
-    font-size: 28px;
-}
-
-.quote p {
-    font-size: 22px;
-    line-height: 1.7;
-}
-
-/* STATISTICS */
-.stats {
-    max-width: 1050px;
-    margin: auto;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-    padding: 45px 20px 65px;
-}
-
-.stat-box {
-    width: 100%;
-    min-width: 0;
-    min-height: 175px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    border-radius: 22px;
-}
-
-.stat-box h3 {
-    font-size: 40px;
-    margin-bottom: 12px;
-}
-
-.stat-box p {
-    font-size: 16px;
-}
-
-/* MESSAGE */
-.message-section {
-    padding: 55px 20px;
-}
-
-.message-container {
-    max-width: 720px;
-    padding: 40px;
-}
-
-/* FOOTER */
-footer {
-    padding: 25px 15px;
-    margin-top: 15px;
-}
-
-footer p {
-    font-size: 15px;
-    letter-spacing: .3px;
-}
-
-/* =====================================
-   RESPONSIVE DESIGN
+   MOBILE
 ===================================== */
 
 @media (max-width: 768px) {
@@ -1135,32 +720,20 @@ footer p {
         letter-spacing: 1px;
     }
 
-    .social-links {
-        gap: 12px;
-    }
-
-    .social-links a {
-        min-width: 135px;
-        padding: 12px 15px;
-    }
-
-    .about {
-        margin: 20px 15px;
+    .about,
+    .quote {
+        width: calc(100% - 30px);
         padding: 30px 22px;
     }
 
-    .about h2 {
+    .about h2,
+    .quote h2 {
         font-size: 23px;
     }
 
     .about p {
         font-size: 14px;
         text-align: left;
-    }
-
-    .quote {
-        margin: 20px 15px;
-        padding: 30px 20px;
     }
 
     .quote p {
@@ -1178,10 +751,58 @@ footer p {
         min-height: 145px;
     }
 
+    .gallery-hero h2,
+    .video-page h2 {
+        font-size: 28px;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+        gap: 12px;
+        padding: 20px 12px 40px;
+    }
+
+    .gallery .card img {
+        height: 280px;
+    }
+
+    .youtube-container iframe {
+        width: 95%;
+        height: 300px;
+    }
+
+    .message-section {
+        padding: 40px 15px;
+    }
+
     .message-container {
         padding: 25px 18px;
     }
+
+    .message-container h2 {
+        font-size: 25px;
+    }
+
+    .music-toggle {
+        width: 52px;
+        height: 52px;
+        right: 17px;
+        bottom: 17px;
+        font-size: 25px;
+    }
+
+    footer {
+        padding: 23px 12px;
+    }
+
+    footer p {
+        font-size: 12px;
+    }
 }
+
+/* =====================================
+   SMALL MOBILE
+===================================== */
 
 @media (max-width: 400px) {
 
@@ -1210,29 +831,22 @@ footer p {
     .social-links a {
         width: 180px;
     }
+
+    .gallery .card img {
+        height: 230px;
+    }
 }
 
-/* Navbar tetap di atas saat halaman di-scroll */
-header {
-    position: sticky;
-    top: 0;
-    z-index: 9999;
-    width: 100%;
-    background: rgba(5, 20, 48, 0.96);
-    backdrop-filter: blur(10px);
-}
+/* =====================================
+   ACCESSIBILITY
+===================================== */
 
-/* Navbar tetap rapi */
-header nav {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 45px;
-}
-
-/* Link navbar */
-header nav a {
-    text-decoration: none;
-    color: #dceaff;
-    font-weight: bold;
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
 }
