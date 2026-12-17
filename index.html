@@ -96,5 +96,42 @@
 <script src="efek.js"></script>
 <script src="musik.js"></script>
 
+
+<!-- MESSAGE SECTION -->
+<section class="message-section" id="messages">
+    <div class="message-container">
+        <span class="message-icon">✦</span>
+        <h2>A Little Message for Jared</h2>
+        <p class="message-subtitle">
+            Leave a little kindness here ♡
+        </p>
+
+        <form id="messageForm">
+            <input
+                type="text"
+                id="senderName"
+                placeholder="Your name..."
+                required
+            >
+
+            <textarea
+                id="senderMessage"
+                placeholder="Write something for Jared..."
+                required
+            ></textarea>
+
+            <button type="submit">
+                Send Message ✦
+            </button>
+        </form>
+
+        <div class="message-divider"></div>
+
+        <h3>Messages for Jared ♡</h3>
+        <div id="messageList"></div>
+    </div>
+</section>
+
+
 </body>
 </html>
