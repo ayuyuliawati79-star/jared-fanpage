@@ -1213,3 +1213,28 @@ footer p {
     }
 }
 
+/* Navbar tetap di atas saat halaman di-scroll */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    width: 100%;
+    background: rgba(5, 20, 48, 0.96);
+    backdrop-filter: blur(10px);
+}
+
+/* Navbar tetap rapi */
+header nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 45px;
+}
+
+/* Link navbar */
+header nav a {
+    text-decoration: none;
+    color: #dceaff;
+    font-weight: bold;
+}
+
