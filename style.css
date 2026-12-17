@@ -850,3 +850,19 @@ footer p span {
         scroll-behavior: auto !important;
     }
 }
+
+/* NAVBAR KHUSUS HALAMAN VIDEOS */
+
+body:has(.video-page) header {
+    display: flex;
+    flex-direction: column;
+}
+
+body:has(.video-page) header h1 {
+    order: 1;
+}
+
+body:has(.video-page) header nav {
+    order: 2;
+    margin-top: 20px;
+}
