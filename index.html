@@ -47,9 +47,13 @@
 
     </div>
 
-    <button onclick="toggleMusic()">
-        🎵 Play / Pause Music
-    </button>
+    <button
+    class="music-toggle"
+    onclick="toggleMusic()"
+    aria-label="Play or Pause Music"
+    title="Play / Pause Music">
+    ♫
+</button>
 
     <audio id="music" loop>
         <source src="aboutyou.mp3" type="audio/mpeg">
