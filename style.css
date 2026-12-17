@@ -826,3 +826,122 @@ footer {
         scroll-behavior: auto !important;
     }
 }
+
+/* =====================================
+   FLOATING MUSIC BUTTON
+===================================== */
+
+.music-toggle {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 9999;
+
+    width: 58px;
+    height: 58px;
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    border: 1px solid #79dcff;
+
+    background: linear-gradient(135deg, #38caff, #2869ed);
+    color: white;
+
+    font-size: 28px;
+    box-shadow:
+        0 0 15px rgba(56,189,248,.6),
+        0 0 30px rgba(37,99,235,.3);
+
+    cursor: pointer;
+    transition: .35s;
+}
+
+.music-toggle:hover {
+    transform: scale(1.12) rotate(12deg);
+    box-shadow: 0 0 30px #38bdf8;
+}
+
+/* =====================================
+   HERO LAYOUT REFINEMENT
+===================================== */
+
+.hero {
+    padding: 65px 20px 75px;
+}
+
+.hero img {
+    display: block;
+    margin: 0 auto;
+}
+
+.hero h2 {
+    margin-top: 28px;
+    margin-bottom: 12px;
+}
+
+.hero > p {
+    margin-bottom: 30px;
+}
+
+/* =====================================
+   SECTION SPACING
+===================================== */
+
+.about,
+.quote {
+    max-width: 1050px;
+    margin: 35px auto;
+}
+
+.stats {
+    padding: 55px 20px 70px;
+}
+
+/* =====================================
+   MESSAGE SECTION REFINEMENT
+===================================== */
+
+.message-section {
+    padding: 65px 20px;
+}
+
+.message-container {
+    max-width: 720px;
+    margin: auto;
+}
+
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
+
+@media (max-width: 768px) {
+    .music-toggle {
+        width: 52px;
+        height: 52px;
+        right: 17px;
+        bottom: 17px;
+        font-size: 25px;
+    }
+
+    .hero {
+        padding: 45px 18px 55px;
+    }
+
+    .about,
+    .quote {
+        margin: 22px 15px;
+    }
+
+    .stats {
+        padding: 35px 15px 50px;
+    }
+
+    .message-section {
+        padding: 40px 15px;
+    }
+}
+
