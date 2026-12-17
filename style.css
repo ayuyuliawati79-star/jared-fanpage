@@ -866,3 +866,57 @@ body:has(.video-page) header nav {
     order: 2;
     margin-top: 20px;
 }
+
+/* HEADER KHUSUS HALAMAN VIDEOS */
+
+.videos-page-body .videos-navbar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 30px 20px 22px;
+    gap: 20px;
+}
+
+.videos-page-body .videos-title {
+    order: 1;
+    margin: 0;
+    color: #a6e5ff;
+    font-family: Georgia, serif;
+    font-size: clamp(23px, 3.5vw, 38px);
+    text-shadow: 0 0 15px #38bdf8;
+}
+
+.videos-page-body .videos-navbar nav {
+    order: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 38px;
+}
+
+.videos-page-body .video-page {
+    text-align: center;
+    padding-top: 40px;
+}
+
+.videos-page-body .video-page h2 {
+    margin-bottom: 30px;
+}
+
+.videos-page-body .youtube-container iframe {
+    width: 90%;
+    max-width: 900px;
+    height: 500px;
+    border-radius: 20px;
+}
+
+@media (max-width: 600px) {
+    .videos-page-body .videos-navbar nav {
+        gap: 22px;
+    }
+
+    .videos-page-body .youtube-container iframe {
+        height: 260px;
+    }
+}
