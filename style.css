@@ -659,4 +659,130 @@ footer {
         transition-duration: .01ms !important;
         scroll-behavior: auto !important;
     }
+
+
+/* MESSAGE SECTION */
+.message-section {
+    padding: 80px 20px;
+    background: transparent;
+    color: #d9edff;
+}
+
+.message-container {
+    max-width: 750px;
+    margin: auto;
+    padding: 40px;
+    text-align: center;
+    background: rgba(18, 39, 72, 0.75);
+    border: 1px solid rgba(76, 190, 255, 0.35);
+    border-radius: 25px;
+    box-shadow: 0 0 30px rgba(39, 157, 255, 0.12);
+}
+
+.message-icon {
+    font-size: 30px;
+    color: #72d7ff;
+}
+
+.message-container h2 {
+    color: #9cddff;
+    font-size: 30px;
+    text-shadow: 0 0 15px #299fff;
+    margin: 12px 0;
+}
+
+.message-subtitle {
+    color: #b5cce9;
+    margin-bottom: 30px;
+}
+
+#messageForm {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#messageForm input,
+#messageForm textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid #347db4;
+    outline: none;
+    background: rgba(5, 19, 43, 0.85);
+    color: white;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+#messageForm textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+#messageForm input:focus,
+#messageForm textarea:focus {
+    border-color: #5bcaff;
+    box-shadow: 0 0 12px rgba(65, 183, 255, 0.3);
+}
+
+#messageForm button {
+    padding: 14px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(120deg, #36c5f5, #2869ed);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#messageForm button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px #299fff;
+}
+
+.message-divider {
+    height: 1px;
+    background: rgba(100, 190, 255, 0.25);
+    margin: 35px 0;
+}
+
+.message-container h3 {
+    color: #9cddff;
+    margin-bottom: 20px;
+}
+
+.message-card {
+    text-align: left;
+    padding: 18px;
+    margin-top: 15px;
+    border-radius: 15px;
+    background: rgba(5, 22, 48, 0.8);
+    border: 1px solid rgba(75, 180, 255, 0.3);
+    animation: messageAppear 0.5s ease;
+}
+
+.message-card strong {
+    color: #75d3ff;
+}
+
+.message-card p {
+    color: #d6e8fa;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+@keyframes messageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
 }
